@@ -1,0 +1,68 @@
+﻿@page "/"
+@using GalleryWeb
+@inject AppState AppState
+
+<PageTitle>Library Home</PageTitle>
+
+<div class="container text-center mt-5">
+    <h1 class="display-4">Welcome to FPT University Da Nang Library</h1>
+    <p class="lead">Manage your book borrowings easily and efficiently.</p>
+    
+    @if (!AppState.IsLoggedIn)
+    {
+        <div class="mt-4">
+            <a href="/login" class="btn btn-primary btn-lg px-5">Get Started</a>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success mt-4">
+            Hello, <strong>@AppState.CurrentSession?.Role</strong>! You are logged in.
+        </div>
+        
+        <div class="row mt-5">
+            @if (AppState.IsAdmin)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Book Management</h5>
+                            <p class="card-text">Add, update, or remove books from the library catalog.</p>
+                            <a href="books/manage" class="btn btn-outline-primary">Go to Management</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Borrowing Status</h5>
+                            <p class="card-text">Monitor all active book borrowings and due dates.</p>
+                            <a href="borrow/status" class="btn btn-outline-primary">Check Status</a>
+                        </div>
+                    </div>
+                </div>
+            }
+            @if (AppState.IsStudent)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Search Books</h5>
+                            <p class="card-text">Find your favorite books and check their availability.</p>
+                            <a href="books/search" class="btn btn-outline-primary">Start Searching</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">My Borrowings</h5>
+                            <p class="card-text">View your currently borrowed books and their due dates.</p>
+                            <a href="borrow/my" class="btn btn-outline-primary">View My Books</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

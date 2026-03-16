@@ -1,0 +1,17 @@
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryDataAccess.deps.json
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryDataAccess.dll
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryDataAccess.pdb
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryBusiness.dll
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryRepositories.dll
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryRepositories.pdb
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\bin\Debug\net8.0\GalleryBusiness.pdb
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.csproj.AssemblyReference.cache
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.GeneratedMSBuildEditorConfig.editorconfig
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.AssemblyInfoInputs.cache
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.AssemblyInfo.cs
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.csproj.CoreCompileInputs.cache
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryD.288A7940.Up2Date
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.dll
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\refint\GalleryDataAccess.dll
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\GalleryDataAccess.pdb
+D:\Kì 7\PRN222\SP26_PRN222\GalleryDataAccess\obj\Debug\net8.0\ref\GalleryDataAccess.dll

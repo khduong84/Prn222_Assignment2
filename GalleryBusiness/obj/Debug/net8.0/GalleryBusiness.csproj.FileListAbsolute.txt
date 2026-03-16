@@ -1,0 +1,14 @@
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\bin\Debug\net8.0\GalleryBusiness.deps.json
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\bin\Debug\net8.0\GalleryBusiness.runtimeconfig.json
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\bin\Debug\net8.0\GalleryBusiness.dll
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\bin\Debug\net8.0\GalleryBusiness.pdb
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.csproj.AssemblyReference.cache
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.GeneratedMSBuildEditorConfig.editorconfig
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.AssemblyInfoInputs.cache
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.AssemblyInfo.cs
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.csproj.CoreCompileInputs.cache
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.dll
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\refint\GalleryBusiness.dll
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.pdb
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\GalleryBusiness.genruntimeconfig.cache
+D:\Kì 7\PRN222\SP26_PRN222\GalleryBusiness\obj\Debug\net8.0\ref\GalleryBusiness.dll

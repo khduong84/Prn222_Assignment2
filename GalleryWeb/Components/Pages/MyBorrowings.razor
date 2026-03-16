@@ -1,0 +1,82 @@
+@page "/borrow/my"
+@using GalleryDataAccess
+@using GalleryBusiness
+@inject BorrowService BorrowService
+@inject AppState AppState
+@inject NavigationManager Navigation
+
+<PageTitle>My Borrowings</PageTitle>
+
+<div class="container mt-4">
+    <h2>My Borrowed Books</h2>
+    <hr />
+
+    @if (records == null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else if (!records.Any())
+    {
+        <div class="alert alert-info py-4 text-center">
+            <h4>You haven't borrowed any books yet.</h4>
+            <a href="books/search" class="btn btn-primary mt-2">Find Books to Borrow</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var record in records)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100 @(IsOverdue(record) ? "border-danger" : "")">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">@record.Book.Title</h5>
+                            <p class="card-text text-muted">by @record.Book.Author</p>
+                            <ul class="list-unstyled">
+                                <li><strong>Borrowed:</strong> @record.BorrowDate.ToShortDateString()</li>
+                                <li><strong>Due Date:</strong> @record.DueDate.ToShortDateString()</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0 d-flex justify-content-between align-items-center">
+                            @if (record.Returned)
+                            {
+                                <span class="badge bg-success">Returned</span>
+                            }
+                            else if (IsOverdue(record))
+                            {
+                                <span class="badge bg-danger">Overdue!</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Currently Borrowed</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private List<BorrowRecord>? records;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!AppState.IsLoggedIn)
+        {
+            Navigation.NavigateTo("/login");
+            return;
+        }
+        await LoadRecords();
+    }
+
+    private async Task LoadRecords()
+    {
+        if (AppState.CurrentSession == null) return;
+        var result = await BorrowService.GetUserBorrowingAsync(AppState.CurrentSession.UserId);
+        records = result.ToList();
+    }
+
+    private bool IsOverdue(BorrowRecord record) => !record.Returned && record.DueDate < DateTime.Now;
+}

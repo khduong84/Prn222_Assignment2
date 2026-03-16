@@ -1,0 +1,153 @@
+@page "/books/manage"
+@using GalleryDataAccess
+@using GalleryBusiness
+@inject BookService BookService
+@inject AppState AppState
+@inject NavigationManager Navigation
+
+<PageTitle>Manage Books</PageTitle>
+
+<div class="container mt-4">
+    <h2>Book Management</h2>
+    <hr />
+
+    <div class="mb-4">
+        <button class="btn btn-success" @onclick="ShowAddForm">
+            <i class="bi bi-plus-lg"></i> Add New Book
+        </button>
+    </div>
+
+    @if (showForm)
+    {
+        <div class="card mb-4 shadow">
+            <div class="card-header bg-dark text-white">
+                @(editingBook.Id == 0 ? "Add New Book" : "Edit Book")
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Title</label>
+                        <input type="text" class="form-control" @bind="editingBook.Title" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Author</label>
+                        <input type="text" class="form-control" @bind="editingBook.Author" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Category</label>
+                        <input type="text" class="form-control" @bind="editingBook.Category" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">ISBN</label>
+                        <input type="text" class="form-control" @bind="editingBook.ISBN" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Quantity</label>
+                        <input type="number" class="form-control" @bind="editingBook.Quantity" />
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button class="btn btn-primary" @onclick="HandleSave">Save</button>
+                    <button class="btn btn-secondary" @onclick="CancelEdit">Cancel</button>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (books == null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else
+    {
+        <table class="table">
+            <thead class="table-light">
+                <tr>
+                    <th>ISBN</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Qty</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in books)
+                {
+                    <tr>
+                        <td>@book.ISBN</td>
+                        <td>@book.Title</td>
+                        <td>@book.Author</td>
+                        <td>@book.Category</td>
+                        <td>@book.Quantity</td>
+                        <td>
+                            <button class="btn btn-sm btn-info" @onclick="() => EditBook(book)">Edit</button>
+                            <button class="btn btn-sm btn-danger" @onclick="() => DeleteBook(book.Id)">Delete</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@code {
+    private List<Book>? books;
+    private bool showForm = false;
+    private Book editingBook = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!AppState.IsAdmin)
+        {
+            Navigation.NavigateTo("/");
+            return;
+        }
+        await LoadBooks();
+    }
+
+    private async Task LoadBooks()
+    {
+        var result = await BookService.GetAllBooksAsync();
+        books = result.ToList();
+    }
+
+    private void ShowAddForm()
+    {
+        editingBook = new Book();
+        showForm = true;
+    }
+
+    private void EditBook(Book book)
+    {
+        editingBook = new Book 
+        { 
+            Id = book.Id, 
+            Title = book.Title, 
+            Author = book.Author, 
+            Category = book.Category, 
+            ISBN = book.ISBN, 
+            Quantity = book.Quantity 
+        };
+        showForm = true;
+    }
+
+    private async Task HandleSave()
+    {
+        if (editingBook.Id == 0)
+            await BookService.AddBookAsync(editingBook);
+        else
+            await BookService.UpdateBookAsync(editingBook);
+            
+        showForm = false;
+        await LoadBooks();
+    }
+
+    private void CancelEdit() => showForm = false;
+
+    private async Task DeleteBook(int id)
+    {
+        await BookService.DeleteBookAsync(id);
+        await LoadBooks();
+    }
+}

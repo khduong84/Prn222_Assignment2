@@ -1,0 +1,82 @@
+﻿@using GalleryWeb
+@inject AppState AppState
+@implements IDisposable
+
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">Library System</a>
+    </div>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="flex-column">
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
+            </NavLink>
+        </div>
+
+        @if (!AppState.IsLoggedIn)
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="login">
+                    <span class="bi bi-person-badge-nav-menu" aria-hidden="true"></span> Login
+                </NavLink>
+            </div>
+        }
+        else
+        {
+            @if (AppState.IsAdmin)
+            {
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="books/manage">
+                        <span class="bi bi-gear-fill-nav-menu" aria-hidden="true"></span> Manage Books
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="borrow/status">
+                        <span class="bi bi-list-check-nav-menu" aria-hidden="true"></span> Borrow Status
+                    </NavLink>
+                </div>
+            }
+            @if (AppState.IsStudent)
+            {
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="books/search">
+                        <span class="bi bi-search-nav-menu" aria-hidden="true"></span> Search & Borrow
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="borrow/my">
+                        <span class="bi bi-book-half-nav-menu" aria-hidden="true"></span> My Borrows
+                    </NavLink>
+                </div>
+            }
+
+            <div class="nav-item px-3 mt-auto">
+                <button class="nav-link btn btn-link text-start w-100" @onclick="HandleLogout">
+                    <span class="bi bi-box-arrow-right-nav-menu" aria-hidden="true"></span> Logout (@AppState.CurrentSession?.Role)
+                </button>
+            </div>
+        }
+    </nav>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        AppState.OnChange += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        AppState.OnChange -= StateHasChanged;
+    }
+
+    private void HandleLogout()
+    {
+        AppState.SetSession(null);
+    }
+}

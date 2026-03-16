@@ -1,0 +1,170 @@
+@page "/books/search"
+@using GalleryDataAccess
+@using GalleryBusiness
+@inject BookService BookService
+@inject BorrowService BorrowService
+@inject AppState AppState
+@inject NavigationManager Navigation
+
+<PageTitle>Search Books</PageTitle>
+
+<div class="container mt-4">
+    <h2>Library Book Search</h2>
+    <hr />
+
+    <div class="row mb-4 bg-light p-3 rounded shadow-sm">
+        <div class="col-md-3">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" @bind="searchTitle" @bind:event="oninput" placeholder="Enter title..." />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Author</label>
+            <input type="text" class="form-control" @bind="searchAuthor" @bind:event="oninput" placeholder="Enter author..." />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Category</label>
+            <select class="form-select" @bind="searchCategory">
+                <option value="">All Categories</option>
+                @foreach (var cat in categories)
+                {
+                    <option value="@cat">@cat</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button class="btn btn-primary w-100" @onclick="HandleSearch">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(successMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @successMessage
+            <button type="button" class="btn-close" @onclick='() => successMessage = null'></button>
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @errorMessage
+            <button type="button" class="btn-close" @onclick='() => errorMessage = null'></button>
+        </div>
+    }
+
+    @if (books == null)
+    {
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    }
+    else if (!books.Any())
+    {
+        <div class="alert alert-info text-center">
+            No books found matching your criteria.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ISBN</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Available</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var book in books)
+                    {
+                        <tr>
+                            <td>@book.ISBN</td>
+                            <td>@book.Title</td>
+                            <td>@book.Author</td>
+                            <td>@book.Category</td>
+                            <td>
+                                @if (book.Quantity > 0)
+                                {
+                                    <span class="badge bg-success">@book.Quantity In Stock</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Out of Stock</span>
+                                }
+                            </td>
+                            <td>
+                                <button class="btn btn-outline-primary btn-sm" 
+                                        disabled="@(book.Quantity <= 0 || !AppState.IsLoggedIn)"
+                                        @onclick="() => HandleBorrow(book.Id)">
+                                    Borrow
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    private List<Book>? books;
+    private List<string> categories = new();
+    private string searchTitle = "";
+    private string searchAuthor = "";
+    private string searchCategory = "";
+    private string? successMessage;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!AppState.IsLoggedIn)
+        {
+            Navigation.NavigateTo("/login");
+            return;
+        }
+
+        await LoadData();
+        
+        // Get unique categories for dropdown
+        var allBooks = await BookService.GetAllBooksAsync();
+        categories = allBooks.Select(b => b.Category).Distinct().ToList();
+    }
+
+    private async Task LoadData()
+    {
+        var result = await BookService.SearchBooksAsync(searchTitle, searchAuthor, searchCategory);
+        books = result.ToList();
+    }
+
+    private async Task HandleSearch()
+    {
+        await LoadData();
+    }
+
+    private async Task HandleBorrow(int bookId)
+    {
+        successMessage = null;
+        errorMessage = null;
+
+        if (AppState.CurrentSession == null) return;
+
+        var result = await BorrowService.BorrowBookAsync(AppState.CurrentSession.UserId, bookId);
+        if (result.success)
+        {
+            successMessage = result.message;
+            await LoadData(); // Refresh list to show updated quantity
+        }
+        else
+        {
+            errorMessage = result.message;
+        }
+    }
+}

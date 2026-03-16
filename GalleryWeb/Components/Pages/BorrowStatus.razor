@@ -1,0 +1,98 @@
+@page "/borrow/status"
+@using GalleryDataAccess
+@using GalleryBusiness
+@inject BorrowService BorrowService
+@inject AppState AppState
+@inject NavigationManager Navigation
+
+<PageTitle>Borrowing Status</PageTitle>
+
+<div class="container mt-4">
+    <h2>Library Borrowing Records</h2>
+    <hr />
+
+    @if (records == null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else if (!records.Any())
+    {
+        <div class="alert alert-info">No borrowing records found.</div>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Book Title</th>
+                    <th>Borrow Date</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var record in records)
+                {
+                    <tr class="@(IsOverdue(record) ? "table-danger" : "")">
+                        <td>@record.User.FullName</td>
+                        <td>@record.Book.Title</td>
+                        <td>@record.BorrowDate.ToShortDateString()</td>
+                        <td>@record.DueDate.ToShortDateString()</td>
+                        <td>
+                            @if (record.Returned)
+                            {
+                                <span class="badge bg-success">Returned</span>
+                            }
+                            else if (IsOverdue(record))
+                            {
+                                <span class="badge bg-danger">Overdue</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Borrowed</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!record.Returned)
+                            {
+                                <button class="btn btn-sm btn-primary" @onclick="() => MarkAsReturned(record.Id)">
+                                    Mark Returned
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@code {
+    private List<BorrowRecord>? records;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!AppState.IsAdmin)
+        {
+            Navigation.NavigateTo("/");
+            return;
+        }
+        await LoadRecords();
+    }
+
+    private async Task LoadRecords()
+    {
+        var result = await BorrowService.GetBorrowingStatusAsync();
+        records = result.ToList();
+    }
+
+    private bool IsOverdue(BorrowRecord record) => !record.Returned && record.DueDate < DateTime.Now;
+
+    private async Task MarkAsReturned(int id)
+    {
+        await BorrowService.ReturnBookAsync(id);
+        await LoadRecords();
+    }
+}
